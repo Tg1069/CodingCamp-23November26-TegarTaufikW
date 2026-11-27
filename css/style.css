@@ -1,0 +1,710 @@
+/* =============================================================================
+   Expense & Budget Visualizer — style.css
+   Single stylesheet: custom properties, base, layout, components, themes,
+   responsive breakpoints.
+   ============================================================================= */
+
+/* ─── 1. CSS Custom Properties (light theme — default) ────────────────────── */
+:root {
+  /* Palette */
+  --color-bg:          #f4f6f9;
+  --color-surface:     #ffffff;
+  --color-surface-alt: #eef1f6;
+  --color-border:      #d0d7e3;
+  --color-text:        #1a202c;
+  --color-text-muted:  #5a6474;
+  --color-primary:     #3b82f6;
+  --color-primary-dark:#2563eb;
+  --color-danger:      #ef4444;
+  --color-danger-dark: #dc2626;
+  --color-success:     #10b981;
+  --color-warning:     #f59e0b;
+
+  /* Typography */
+  --font-family:       'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-base:    16px;
+  --font-size-sm:      14px;
+  --font-size-lg:      1.25rem;
+  --font-size-xl:      2rem;
+  --font-weight-normal:400;
+  --font-weight-medium:500;
+  --font-weight-bold:  700;
+  --line-height:       1.5;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Sizing */
+  --touch-target:     44px;
+  --border-radius:    0.5rem;
+  --border-radius-sm: 0.25rem;
+  --border-radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+  /* Transitions */
+  --transition: 150ms ease;
+}
+
+/* ─── 2. Dark Theme Overrides ─────────────────────────────────────────────── */
+[data-theme="dark"] {
+  --color-bg:          #0f1117;
+  --color-surface:     #1a1a2e;
+  --color-surface-alt: #16213e;
+  --color-border:      #2e3350;
+  --color-text:        #e8eaf0;
+  --color-text-muted:  #8892a4;
+  --color-primary:     #60a5fa;
+  --color-primary-dark:#3b82f6;
+  --color-danger:      #f87171;
+  --color-danger-dark: #ef4444;
+  --color-success:     #34d399;
+  --color-warning:     #fbbf24;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* ─── 3. Reset & Base ─────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--font-size-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  /* Prevent horizontal overflow at every viewport width */
+  overflow-x: hidden;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+h1, h2, h3 {
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+h2 {
+  font-size: var(--font-size-lg);
+  margin-bottom: var(--space-4);
+}
+
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* ─── 4. App Header ───────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-6);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.app-header h1 {
+  font-size: 1.35rem;
+  color: var(--color-primary);
+}
+
+/* ─── 5. Theme Toggle Button ─────────────────────────────────────────────── */
+#theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-4);
+
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-pill);
+  cursor: pointer;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+  transition:
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+}
+
+#theme-toggle:hover,
+#theme-toggle:focus-visible {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+  outline: none;
+}
+
+/* ─── 6. Main Layout ─────────────────────────────────────────────────────── */
+.app-main {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+
+  /* Mobile-first: single column */
+  grid-template-columns: 1fr;
+  grid-template-areas:
+    "balance"
+    "form"
+    "chart"
+    "list"
+    "category";
+}
+
+/* ─── 7. Balance Section ─────────────────────────────────────────────────── */
+.balance-section {
+  grid-area: balance;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-6) var(--space-8);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+#total-balance {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  letter-spacing: -0.5px;
+  margin-top: var(--space-2);
+}
+
+/* ─── 8. Card Surface (shared by all sections) ───────────────────────────── */
+.form-section,
+.chart-section,
+.list-section,
+.category-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-sm);
+}
+
+.form-section    { grid-area: form; }
+.chart-section   { grid-area: chart; }
+.list-section    { grid-area: list; }
+.category-section{ grid-area: category; }
+
+/* ─── 9. Input Form ──────────────────────────────────────────────────────── */
+#transaction-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.form-group label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+/* Common styles for text/number inputs and selects */
+input[type="text"],
+input[type="number"],
+select {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+  /* Remove spinner arrows on number inputs in WebKit */
+  -webkit-appearance: none;
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+/* Re-add the native dropdown arrow for <select> */
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236b7280' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-3) center;
+  padding-right: var(--space-8);
+}
+
+/* Primary action button */
+button[type="submit"],
+#add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-6);
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    transform 80ms ease;
+  align-self: flex-start;
+}
+
+button[type="submit"]:hover,
+#add-btn:hover {
+  background-color: var(--color-primary-dark);
+}
+
+button[type="submit"]:active,
+#add-btn:active {
+  transform: scale(0.98);
+}
+
+button[type="submit"]:focus-visible,
+#add-btn:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── 10. Error Messages ─────────────────────────────────────────────────── */
+.error-message {
+  font-size: var(--font-size-sm);
+  color: var(--color-danger);
+  min-height: 1.25em; /* Reserve space to avoid layout shift */
+  font-weight: var(--font-weight-medium);
+}
+
+#form-error,
+#category-error {
+  margin-top: var(--space-1);
+}
+
+/* ─── 11. Chart Section ──────────────────────────────────────────────────── */
+#chart-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  /* Constrain so the chart doesn't become enormous on wide screens */
+  max-width: 400px;
+  margin: 0 auto;
+  aspect-ratio: 1 / 1;
+}
+
+#spending-chart {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+}
+
+/* ─── 12. Transaction List Header (sort control) ─────────────────────────── */
+.list-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.list-header h2 {
+  margin-bottom: 0;
+}
+
+.sort-control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.sort-control label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+#sort-select {
+  min-height: var(--touch-target);
+  min-width: 140px;
+  padding: var(--space-2) var(--space-8) var(--space-2) var(--space-3);
+  font-size: var(--font-size-sm);
+}
+
+/* ─── 13. Transaction List ───────────────────────────────────────────────── */
+#transaction-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 420px;
+  overflow-y: auto;
+  /* Custom scrollbar for Webkit */
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
+
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: var(--border-radius-pill);
+}
+
+/* ─── 14. Transaction Row ────────────────────────────────────────────────── */
+.transaction-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-sm);
+  transition: background-color var(--transition);
+}
+
+/* Subtle zebra-stripe for even rows */
+.transaction-row:nth-child(even) {
+  background-color: var(--color-bg);
+}
+
+.transaction-row:hover {
+  background-color: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-alt));
+}
+
+/* Item name — takes up remaining space */
+.tx-name {
+  flex: 1 1 120px;
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Amount — fixed width, right-aligned */
+.tx-amount {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-primary);
+  min-width: 80px;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Category badge */
+.tx-category {
+  /* position handled by .category-badge below */
+}
+
+.category-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+  color: var(--color-primary-dark);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 25%, transparent);
+  border-radius: var(--border-radius-pill);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .category-badge {
+  background-color: color-mix(in srgb, var(--color-primary) 20%, transparent);
+  color: var(--color-primary);
+}
+
+/* Delete button */
+.delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  background-color: transparent;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+}
+
+.delete-btn:hover,
+.delete-btn:focus-visible {
+  background-color: var(--color-danger);
+  color: #fff;
+  outline: none;
+}
+
+.delete-btn:active {
+  background-color: var(--color-danger-dark);
+  border-color: var(--color-danger-dark);
+  color: #fff;
+}
+
+/* ─── 15. Placeholder Message ────────────────────────────────────────────── */
+.tx-placeholder {
+  padding: var(--space-6);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: var(--font-size-sm);
+  border: 2px dashed var(--color-border);
+  border-radius: var(--border-radius-sm);
+}
+
+/* ─── 16. Category Manager ───────────────────────────────────────────────── */
+.category-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.category-form label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+}
+
+#add-category-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-5);
+  background-color: var(--color-success);
+  color: #fff;
+  border: none;
+  border-radius: var(--border-radius-sm);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  align-self: flex-start;
+  transition:
+    background-color var(--transition),
+    transform 80ms ease;
+}
+
+#add-category-btn:hover {
+  background-color: color-mix(in srgb, var(--color-success) 85%, #000);
+}
+
+#add-category-btn:active {
+  transform: scale(0.98);
+}
+
+#add-category-btn:focus-visible {
+  outline: 2px solid var(--color-success);
+  outline-offset: 2px;
+}
+
+/* ─── 17. Focus Ring (accessibility) ────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ─── 18. Responsive — 481–768 px (two-column) ───────────────────────────── */
+@media (min-width: 481px) and (max-width: 768px) {
+  .app-main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "balance  balance"
+      "form     chart"
+      "list     list"
+      "category category";
+    padding: var(--space-5);
+    gap: var(--space-5);
+  }
+}
+
+/* ─── 19. Responsive — ≥ 769 px (full multi-column layout) ──────────────── */
+@media (min-width: 769px) {
+  .app-main {
+    grid-template-columns: minmax(300px, 400px) 1fr;
+    grid-template-areas:
+      "balance  balance"
+      "form     chart"
+      "form     list"
+      "category list";
+    padding: var(--space-8);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  /* Allow the form card to span two row tracks without stretching vertically */
+  .form-section {
+    align-self: start;
+  }
+
+  /* Allow the list card to grow to fill the right column */
+  .list-section {
+    align-self: stretch;
+  }
+
+  #transaction-list {
+    max-height: 540px;
+  }
+}
+
+/* ─── 20. Responsive — ≥ 1024 px (widescreen refinements) ───────────────── */
+@media (min-width: 1024px) {
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  #total-balance {
+    font-size: 2.5rem;
+  }
+
+  #chart-container {
+    max-width: 480px;
+  }
+}
+
+/* ─── 21. Responsive — ≤ 480 px (single-column, mobile) ─────────────────── */
+@media (max-width: 480px) {
+  .app-header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .app-header h1 {
+    font-size: 1.1rem;
+  }
+
+  .app-main {
+    padding: var(--space-4);
+    gap: var(--space-4);
+  }
+
+  .balance-section,
+  .form-section,
+  .chart-section,
+  .list-section,
+  .category-section {
+    padding: var(--space-4);
+  }
+
+  #total-balance {
+    font-size: 1.75rem;
+  }
+
+  /* On mobile, transaction rows stack the name and stack tighter */
+  .transaction-row {
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .tx-name {
+    flex-basis: 100%;
+  }
+
+  .tx-amount {
+    min-width: 70px;
+  }
+
+  /* On very small screens the sort control wraps under the heading */
+  .list-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Full-width buttons on mobile */
+  button[type="submit"],
+  #add-btn,
+  #add-category-btn {
+    width: 100%;
+    align-self: stretch;
+  }
+}
+
+/* ─── 22. Utility: visually hidden (screen-reader only) ─────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
